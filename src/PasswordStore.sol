@@ -25,7 +25,7 @@ contract PasswordStore {
      * @param newPassword The new password to set.
      */
     // q a non-owner can set the password
-    // missing access control
+    // @audit missing access control
     function setPassword(string memory newPassword) external {
         s_password = newPassword;
         emit SetNewPassword();
@@ -36,7 +36,7 @@ contract PasswordStore {
      * @param newPassword The new password to set.
      */
     // q this function have no problem?
-    // 
+    // @audit this getPassWord() have access control indeed. but others can monitor the tx, and get the pw
     function getPassword() external view returns (string memory) {
         if (msg.sender != s_owner) {
             revert PasswordStore__NotOwner();
